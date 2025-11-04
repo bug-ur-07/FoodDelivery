@@ -4,11 +4,11 @@ const ConnectDB = async () => {
   try {
     mongoose.set("strictQuery", false);
     const connection = await mongoose.connect(
-      process.env.mongoose
+      process.env.MONGOOSE
     );
-    console.log(`mongoDb is connected ${(await connection).connection.host}`);
+     console.log(`MongoDB connected: ${connection.connection.host}`);
   } catch (error) {
-    handleError(error);
+    console.error("❌ MongoDB connection error:", error.message);
   }
 };
 
