@@ -7,6 +7,8 @@ dotEnv.config();
 APP.use(express.json());
 DataBase();
 APP.use("/user", UserRoutes);
+APP.use("/uploads", express.static("uploads"));
+
 
 APP.get("/", (req, res) => {
   res.send("trails");

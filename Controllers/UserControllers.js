@@ -1,4 +1,5 @@
 const AUTH_SCHEMA = require("../Model/AuthSchema");
+const FOOD_SCHEMA = require("../Model/ImageSchema");
 const bcrypt = require("bcrypt");
 
 const REGISTER_USER = async (req, res) => {
@@ -75,4 +76,36 @@ const FORGOT_PASSWORD = async (req, res) => {
   }
 };
 
-module.exports = { REGISTER_USER, LOGIN, FORGOT_PASSWORD };
+const IMAGE_UPLOAD = (async (req , res)=>{
+  try {
+    
+    console.log(req.files , " file##### ");
+    console.log(req.body , " body##### ");
+
+    if(!req.files || req.files.length === 0){
+      res.status(400).send(error)
+      console.error(error)
+    }
+
+    const imagePaths = req.files.map(file => file.path);
+
+    const newFood = await FOOD_SCHEMA.create({
+      name: req.body.name,
+      price: req.body.price,
+      piece: req.body.piece,
+      imagePath: imagePaths, 
+    });
+
+    res.status(200).json({
+      message: "Food item added successfully",
+      food: newFood,
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).send(error.message || "Upload failed");
+  }
+});
+
+
+module.exports = { REGISTER_USER, LOGIN, FORGOT_PASSWORD , IMAGE_UPLOAD };
